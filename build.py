@@ -244,6 +244,8 @@ nav a.nl { font-size:13px; color:var(--muted); text-decoration:none; padding:2px
 nav a.nl:hover { color:var(--ink); }
 nav a.nl.on { color:var(--ink); border-bottom-color:var(--accent); }
 header.hero { padding:76px 0 8px; scroll-margin-top:64px; }
+header.hero.small { padding:56px 0 0; }
+header.hero.small h1 { font-size:clamp(30px, 4.5vw, 44px); }
 .eyebrow { font:500 12px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.14em;
            text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
 h1 { font-family:Fraunces, Georgia, serif; font-weight:700;
@@ -327,42 +329,34 @@ ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px
 SCRIPT = """
 <script>
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sections = [].slice.call(document.querySelectorAll('main section, header.hero'));
-  if (!reduce && 'IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    sections.forEach(function (s) { s.classList.add('reveal'); ro.observe(s); });
-  }
-  var links = [].slice.call(document.querySelectorAll('nav a.nl[href^="#"]'));
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var a = byId[e.target.id];
-        if (!a) return;
-        if (e.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove('on'); });
-          a.classList.add('on');
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach(function (s) { if (s.id) spy.observe(s); });
-  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var blocks = [].slice.call(document.querySelectorAll('main section, header.hero'));
+  var ro = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach(function (s) { s.classList.add('reveal'); ro.observe(s); });
 })();
 </script>
 """
 
-page = f"""<!DOCTYPE html>
+FOOT = """<p class="caption foot">Prepared by Andrew South, Civil and Construction Engineering, Brigham Young University.
+Generated from the working master schedule; this page is informational and not an offer or itinerary commitment.</p>"""
+
+
+def shell(title, active, body):
+    links = [("Day by day", "itinerary.html"), ("Program map", "map.html")]
+    nav = " ".join(
+        f'<a class="nl{" on" if name == active else ""}" href="{href}">{name}</a>'
+        for name, href in links)
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>BYU Ecuador 2027</title>
+<title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -370,14 +364,19 @@ page = f"""<!DOCTYPE html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Site"><div class="wrap"><a class="brand" href="#overview">BYU Ecuador 2027</a>
-<a class="nl" href="#overview">Overview</a> <a class="nl" href="#calendar">Calendar</a>
-<a class="nl" href="#itinerary">Day by day</a> <a class="nl" href="map.html">Program map</a>
-<a class="nl" href="#partners">Partners</a> <a class="nl" href="#decisions">Decisions</a>
-<a class="nl" href="#next">Next steps</a>
+<nav aria-label="Site"><div class="wrap"><a class="brand" href="index.html">BYU Ecuador 2027</a>
+{nav}
 </div></nav>
 <main id="main"><div class="wrap">
+{body}
+</div></main>
+{SCRIPT}
+</body>
+</html>
+"""
 
+
+index_body = f"""
 <header class="hero" id="overview">
 <p class="eyebrow">May 14 to June 22, 2027 &middot; Quito &middot; Amazon &middot; Andes &middot; Gal&aacute;pagos</p>
 <h1>Thirty-nine people, forty days, every biome Ecuador has.</h1>
@@ -425,7 +424,8 @@ to propose program content against them rather than just quote a price.</p>
 <h2>Six weeks at a glance</h2>
 <p class="sub">Each day is colored by the partner responsible. E, B, and L mark the Engineering,
 Biology, and Linguistics teams when they are apart. Dashed outlines are Gal&aacute;pagos dates
-still to be proposed by USFQ.</p>
+still to be proposed by USFQ. The full schedule, one row per day, is on the
+<a href="itinerary.html">day-by-day page</a>.</p>
 <div class="legend">
 <span class="chip usfq">USFQ</span>
 <span class="chip iy">Iyarina Field School</span>
@@ -438,12 +438,30 @@ still to be proposed by USFQ.</p>
 </div>
 </section>
 
-<section id="itinerary">
-<p class="eyebrow">Day by day</p>
-<h2>One row per day, straight from the master schedule</h2>
-<p class="sub">The colored band under each activity shows the partner responsible for that team
+<section id="partners">
+<p class="eyebrow">Partners</p>
+<h2>Who runs what</h2>
+<p class="sub">Three requests for proposal were drafted on August 27, 2026, one per partner.
+Each asks the partner to propose program content against the academic aims, to price in whatever
+structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
+{partners_html}
+{FOOT}
+</section>
+
+
+"""
+
+itinerary_body = f"""
+<header class="hero small">
+<p class="eyebrow">Day by day &middot; May 14 to June 22, 2027</p>
+<h1>One row per day, straight from the master schedule</h1>
+<p class="lede">The colored band under each activity shows the partner responsible for that team
 that day. Sundays keep mornings free for a BYU-led worship service, with light cultural or
 reflective activities in the afternoon.</p>
+<p class="caption">Updated {UPDATED}.</p>
+</header>
+
+<section id="itinerary">
 <div class="legend">
 <span><span class="sw" style="background:var(--usfq)"></span>USFQ</span>
 <span><span class="sw" style="background:var(--iy)"></span>Iyarina Field School</span>
@@ -455,48 +473,11 @@ reflective activities in the afternoon.</p>
 <tbody>
 {itinerary_table}
 </tbody></table></div>
+{FOOT}
 </section>
-
-<section id="partners">
-<p class="eyebrow">Partners</p>
-<h2>Who runs what</h2>
-<p class="sub">Three requests for proposal were drafted on August 27, 2026, one per partner.
-Each asks the partner to propose program content against the academic aims, to price in whatever
-structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
-{partners_html}
-</section>
-
-<section id="decisions">
-<p class="eyebrow">Decisions</p>
-<h2>Every question has a disposition</h2>
-<p class="sub">Decided by BYU, or delegated to a partner inside its RFP and awaiting the proposal.
-The workbook&rsquo;s Open Questions tab is the canonical decision log.</p>
-<div class="tw"><table>
-<thead><tr><th>Topic</th><th>Decision or ask</th><th>Status</th></tr></thead>
-<tbody>
-{decisions_table}
-</tbody></table></div>
-</section>
-
-<section id="next">
-<p class="eyebrow">Next steps</p>
-<h2>Where this goes from here</h2>
-<ol class="fancy">
-<li><b>Done:</b> working master schedule, partner scopes, and the three RFPs (drafted August 27, 2026).</li>
-<li><b>Now:</b> co-directors review this plan and confirm the decisions above, especially dates, hand-offs, the Sunday policy, and the Gal&aacute;pagos opt-in approach.</li>
-<li>Send each RFP with a cover message carrying contact details and response timing.</li>
-<li>Receive proposals; resolve the four items marked awaiting proposal (Gal&aacute;pagos dates, the Linguistics program, water-cycle sites and equipment, and cost exclusions).</li>
-<li>Contract with partners and build the all-in student cost from the itemized exclusions.</li>
-<li>Open program registration, with the Gal&aacute;pagos opt-in (first-come with deposit) committed at sign-up.</li>
-</ol>
-
-<p class="caption foot">Prepared by Andrew South, Civil and Construction Engineering, Brigham Young University.
-Generated from the working master schedule; this page is informational and not an offer or itinerary commitment.</p>
-</section>
-</div></main>
-{SCRIPT}
-</body>
-</html>
 """
-OUT.write_text(page, encoding="utf-8")
-print(f"wrote {OUT} ({len(page):,} bytes)")
+
+OUT.write_text(shell("BYU Ecuador 2027", None, index_body), encoding="utf-8")
+OUT2 = Path(__file__).parent / "itinerary.html"
+OUT2.write_text(shell("Ecuador 2027 Day by Day", "Day by day", itinerary_body), encoding="utf-8")
+print(f"wrote {OUT} and {OUT2}")
