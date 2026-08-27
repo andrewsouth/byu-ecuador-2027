@@ -319,6 +319,11 @@ ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px
 .legend { display:flex; flex-wrap:wrap; gap:10px 14px; margin:12px 0 6px; font-size:12.5px; color:var(--muted); align-items:center; }
 .legend .chip { margin:0; }
 .sw { display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+.photos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:18px; }
+.photos figure { margin:0; }
+.photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; border:1px solid var(--line); }
+.photos figcaption { font:500 11px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.08em;
+                     text-transform:uppercase; color:var(--muted); margin-top:7px; }
 .foot { margin-top:84px; border-top:1px solid var(--line); padding-top:20px; padding-bottom:56px; }
 .reveal { opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease; }
 .reveal.in { opacity:1; transform:none; }
@@ -394,6 +399,19 @@ An opt-in group of 21 continues to the Gal&aacute;pagos before flying home.</p>
 <div class="stat"><div class="n">21</div><div class="l">To the Gal&aacute;pagos</div></div>
 </div>
 </header>
+
+<section id="photos">
+<p class="eyebrow">From the field</p>
+<h2>The country the program is built around</h2>
+<p class="sub">Scenes from earlier BYU fieldwork in Ecuador: the historic center of Quito, the
+Pululahua crater in the highlands, and Antisana, the glaciated volcano anchoring the
+Engineering team&rsquo;s water-infrastructure leg.</p>
+<div class="photos">
+<figure><img src="images/quito-plaza-san-francisco.jpg" loading="lazy" alt="Plaza San Francisco in Quito's historic center, with a tiled church dome under a cloudy sky"><figcaption>Quito, historic center</figcaption></figure>
+<figure><img src="images/pululahua-crater.jpg" loading="lazy" alt="Farmland floor of the Pululahua volcanic crater ringed by green peaks"><figcaption>Pululahua crater, highlands</figcaption></figure>
+<figure><img src="images/antisana-volcano.jpg" loading="lazy" alt="The glaciated summit of Antisana volcano wrapped in cloud above paramo hills"><figcaption>Antisana, 5,704 m</figcaption></figure>
+</div>
+</section>
 
 <section id="program">
 <p class="eyebrow">The program</p>
