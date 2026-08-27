@@ -4,76 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>BYU Ecuador 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root { --navy:#002E5D; --ink:#1F1F1F; --gray:#4A4A4A; --hair:#D5D7D9; --blue:#0047BA; --slate:#7C878E; }
+:root { --paper:#FBFAF7; --ink:#1C232B; --muted:#5B6470; --line:#E4E2DB; --line-strong:#C9C7BF;
+        --accent:#002E5D; --link:#0A4B8C; --card:#FFFFFF;
+        --usfq:#D91A22; --iy:#E0640A; --nx:#4E8C3D; --byu:#002E5D;
+        --usfq-bg:#FBE7E7; --usfq-tx:#8E1014; --iy-bg:#FBEADB; --iy-tx:#8F3F04;
+        --nx-bg:#E9F2E2; --nx-tx:#33602A; --byu-bg:#E4EAF1; --byu-tx:#002E5D;
+        --ok:#1E7A3C; --wait:#77808B; }
+@media (prefers-color-scheme:dark) { :root {
+        --paper:#14181D; --ink:#E9E7E2; --muted:#9AA3AD; --line:#2B3138; --line-strong:#454C55;
+        --accent:#9FC0E8; --link:#8FB9EA; --card:#1B2129;
+        --usfq:#E85B60; --iy:#F08A3E; --nx:#7BB565; --byu:#7FA5D6;
+        --usfq-bg:#3A1517; --usfq-tx:#F4A9AC; --iy-bg:#3A2310; --iy-tx:#F5B983;
+        --nx-bg:#1E3018; --nx-tx:#AFD69C; --byu-bg:#16283E; --byu-tx:#AECBEC;
+        --ok:#6FCF8F; --wait:#8B95A1; } }
 * { box-sizing:border-box; }
-body { margin:0; background:#FFFFFF; color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
-.wrap { max-width:1000px; margin:0 auto; padding:0 20px 64px; }
-nav { position:sticky; top:0; background:#FFFFFF; border-bottom:1px solid var(--hair); z-index:5; }
-nav .wrap { padding:10px 20px; display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; }
-nav b { font-family:Georgia, serif; color:var(--navy); margin-right:8px; }
-nav a { color:var(--navy); text-decoration:none; font-size:14px; }
-nav a:hover { text-decoration:underline; }
-h1 { font:bold 32px Georgia, serif; color:var(--navy); margin:40px 0 6px; }
-h2 { font:bold 24px Georgia, serif; color:var(--navy); margin:48px 0 10px; }
-h3 { font:bold 19px Georgia, serif; color:var(--navy); margin:28px 0 8px; }
-.subtitle { color:var(--gray); font-size:18px; margin:0 0 4px; }
-.caption { color:var(--gray); font-size:13.5px; font-style:italic; margin:6px 0 12px; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+body { margin:0; background:var(--paper); color:var(--ink);
+       font:15px/1.65 Archivo, Arial, Helvetica, sans-serif; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+a { color:var(--link); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.skip { position:absolute; left:-9999px; top:0; background:var(--accent); color:var(--paper);
+        padding:8px 14px; border-radius:0 0 6px 0; z-index:99; text-decoration:none; }
+.skip:focus { left:0; }
+nav { position:sticky; top:0; background:color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line); z-index:10; }
+nav .wrap { display:flex; flex-wrap:wrap; gap:4px 22px; align-items:baseline; padding-top:13px; padding-bottom:13px; }
+.brand { font-family:Fraunces, Georgia, serif; font-weight:700; font-size:16px;
+         color:var(--ink); text-decoration:none; margin-right:12px; }
+nav a.nl { font-size:13px; color:var(--muted); text-decoration:none; padding:2px 0;
+           border-bottom:2px solid transparent; }
+nav a.nl:hover { color:var(--ink); }
+nav a.nl.on { color:var(--ink); border-bottom-color:var(--accent); }
+header.hero { padding:76px 0 8px; scroll-margin-top:64px; }
+.eyebrow { font:500 12px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.14em;
+           text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+h1 { font-family:Fraunces, Georgia, serif; font-weight:700;
+     font-size:clamp(40px, 6.5vw, 62px); line-height:1.04; letter-spacing:-0.015em;
+     margin:0 0 22px; text-wrap:balance; }
+.lede { font-size:clamp(16px, 2.2vw, 18.5px); line-height:1.6; color:var(--muted);
+        max-width:64ch; margin:0 0 10px; }
+.lede strong { color:var(--ink); font-weight:600; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));
+         border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong);
+         margin:40px 0 0; }
+.stat { padding:18px 16px 16px 0; }
+.stat .n { font-family:Fraunces, Georgia, serif; font-weight:600; font-size:34px;
+           line-height:1.1; font-variant-numeric:tabular-nums; }
+.stat .l { font:500 10.5px/1.5 'IBM Plex Mono', ui-monospace, monospace;
+           text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-top:5px; }
+section { padding-top:76px; scroll-margin-top:64px; }
+h2 { font-family:Fraunces, Georgia, serif; font-weight:700;
+     font-size:clamp(26px, 3.4vw, 33px); line-height:1.12; letter-spacing:-0.01em;
+     margin:0 0 12px; text-wrap:balance; }
+.sub { color:var(--muted); font-size:15px; max-width:72ch; margin:0 0 22px; }
+h3 { font-family:Fraunces, Georgia, serif; font-weight:600; font-size:19px; margin:36px 0 10px; }
+.key { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:9px; }
+.caption { color:var(--muted); font-size:12.5px; font-style:italic; margin:8px 0 0; }
 .tw { overflow-x:auto; }
-table { border-collapse:collapse; width:100%; font-size:14.5px; }
-th, td { border:1px solid var(--hair); padding:7px 10px; text-align:left; vertical-align:top; }
-th { color:var(--navy); background:#FFFFFF; }
-td.topic { font-weight:bold; white-space:nowrap; }
-td.date { white-space:nowrap; font-weight:bold; }
-td.note { color:var(--gray); font-size:13px; }
-td.all { }
-tr.phase td { font-family:Georgia, serif; font-weight:bold; color:var(--navy); background:#F4F6F8; border-left:1px solid var(--hair); }
-tr.sun td { background:#FBFBFC; }
-.pill { font-size:12.5px; font-weight:bold; white-space:nowrap; }
-.pill.decided { color:#1E5B31; }
-.pill.waiting { color:var(--slate); }
-ol li, ul li { margin:6px 0; }
-.cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin:8px 0 24px; }
-.dh { font-size:12px; color:var(--gray); text-align:center; padding:2px 0; }
-.dc { border:1px solid var(--hair); border-radius:4px; min-height:74px; padding:4px 5px; }
-.dc.off { background:#FAFAFB; }
-.dn { font-size:12px; color:var(--gray); }
-.chip { font-size:11.5px; line-height:1.35; padding:1px 5px 1px 7px; border-radius:0 4px 4px 0; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.chip.usfq { background:#FBE5E6; color:#8E1014; border-left:3px solid #ED1C24; }
-.chip.iy { background:#FCE9DA; color:#8F3F04; border-left:3px solid #F06D0A; }
-.chip.nx { background:#EAF3E3; color:#3C6B2F; border-left:3px solid #5B9C48; }
-.chip.byu { background:#E3E9F0; color:#002E5D; border-left:3px solid #002E5D; }
-.chip.pend { outline:2px dashed #9AA4AD; outline-offset:-2px; }
-td.act { border-bottom:6px solid var(--hair); }
-td.b-byu { border-bottom-color:#002E5D; }
-td.b-usfq { border-bottom-color:#ED1C24; }
-td.b-iy { border-bottom-color:#F06D0A; }
-td.b-nx { border-bottom-color:#5B9C48; }
-.sw { display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:5px; }
-.legend { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:13px; color:var(--gray); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; margin-top:8px; }
+th { font:500 10.5px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.11em;
+     text-transform:uppercase; color:var(--muted); text-align:left;
+     padding:0 16px 9px 0; border-bottom:1px solid var(--line-strong); vertical-align:bottom; }
+td { padding:10px 16px 10px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.topic { font-weight:600; white-space:nowrap; }
+td.when { white-space:nowrap; color:var(--muted);
+          font:12.5px 'IBM Plex Mono', ui-monospace, monospace; }
+td.date { white-space:nowrap; font:12.5px 'IBM Plex Mono', ui-monospace, monospace; }
+td.note { color:var(--muted); font-size:12.5px; }
+table.teams { max-width:560px; }
+tr.phase td { font:500 11px/1.5 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.14em;
+              text-transform:uppercase; color:var(--accent);
+              border-bottom:2px solid var(--accent); padding:36px 0 6px; }
+tr.sun td.date { color:var(--accent); font-weight:700; }
+td.act { border-bottom:5px solid var(--line); }
+td.b-byu { border-bottom-color:var(--byu); }
+td.b-usfq { border-bottom-color:var(--usfq); }
+td.b-iy { border-bottom-color:var(--iy); }
+td.b-nx { border-bottom-color:var(--nx); }
+.pill { font-size:12px; font-weight:600; white-space:nowrap; }
+.pill::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+                background:currentColor; margin-right:6px; vertical-align:1px; }
+.pill.decided { color:var(--ok); }
+.pill.waiting { color:var(--wait); }
+ol.fancy { list-style:none; margin:16px 0 0; padding:0; counter-reset:item; }
+ol.fancy li { counter-increment:item; position:relative; padding-left:46px; margin:0 0 15px; max-width:72ch; }
+ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px;
+                      font-family:Fraunces, Georgia, serif; font-weight:600; font-size:23px;
+                      color:var(--accent); font-variant-numeric:tabular-nums; }
+.cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin:10px 0 30px; min-width:680px; }
+.dh { font:500 10.5px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.08em;
+      text-transform:uppercase; color:var(--muted); text-align:center; padding:2px 0; }
+.cal .dh:first-child { color:var(--accent); font-weight:700; }
+.dc { border:1px solid var(--line); border-radius:6px; min-height:80px; padding:5px 6px; background:var(--card); }
+.dc.off { background:transparent; }
+.dn { font:11.5px 'IBM Plex Mono', ui-monospace, monospace; color:var(--muted); }
+.chip { font-size:11.5px; line-height:1.35; padding:2px 6px 2px 7px; border-radius:0 4px 4px 0;
+        margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chip.usfq { background:var(--usfq-bg); color:var(--usfq-tx); border-left:3px solid var(--usfq); }
+.chip.iy { background:var(--iy-bg); color:var(--iy-tx); border-left:3px solid var(--iy); }
+.chip.nx { background:var(--nx-bg); color:var(--nx-tx); border-left:3px solid var(--nx); }
+.chip.byu { background:var(--byu-bg); color:var(--byu-tx); border-left:3px solid var(--byu); }
+.chip.pend { outline:2px dashed var(--line-strong); outline-offset:-2px; }
+.legend { display:flex; flex-wrap:wrap; gap:10px 14px; margin:12px 0 6px; font-size:12.5px; color:var(--muted); align-items:center; }
 .legend .chip { margin:0; }
-@media (max-width:720px) { .cal { font-size:10px; } .chip { font-size:10px; } }
+.sw { display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+.foot { margin-top:84px; border-top:1px solid var(--line); padding-top:20px; padding-bottom:56px; }
+.reveal { opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease; }
+.reveal.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+@media (max-width:720px) { .stat .n { font-size:27px; } section { padding-top:56px; } }
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>BYU Ecuador 2027</b>
-<a href="#overview">Overview</a> <a href="#calendar">Calendar</a>
-<a href="#itinerary">Day by day</a> <a href="map.html">Program map</a> <a href="#partners">Partners</a>
-<a href="#decisions">Decisions</a> <a href="#next">Next steps</a>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Site"><div class="wrap"><a class="brand" href="#overview">BYU Ecuador 2027</a>
+<a class="nl" href="#overview">Overview</a> <a class="nl" href="#calendar">Calendar</a>
+<a class="nl" href="#itinerary">Day by day</a> <a class="nl" href="map.html">Program map</a>
+<a class="nl" href="#partners">Partners</a> <a class="nl" href="#decisions">Decisions</a>
+<a class="nl" href="#next">Next steps</a>
 </div></nav>
-<div class="wrap">
+<main id="main"><div class="wrap">
 
-<h1 id="overview">BYU Ecuador 2027</h1>
-<p class="subtitle">Interdisciplinary sustainable development study abroad, May 14 to June 22, 2027</p>
+<header class="hero" id="overview">
+<p class="eyebrow">May 14 to June 22, 2027 &middot; Quito &middot; Amazon &middot; Andes &middot; Gal&aacute;pagos</p>
+<h1>Thirty-nine people, forty days, every biome Ecuador has.</h1>
+<p class="lede">The BYU interdisciplinary sustainable development study abroad sends
+<strong>three teams</strong> (Engineering, Linguistics, and Biology) through Ecuador together,
+splits them into separate tracks for twelve days, and regathers everyone in Quito on June 14.
+An opt-in group of 21 continues to the Gal&aacute;pagos before flying home.</p>
 <p class="caption">Working plan for co-director review. Updated August 27, 2026. Please send corrections and confirmations to Andrew South.</p>
+<div class="stats">
+<div class="stat"><div class="n">39</div><div class="l">Travelers</div></div>
+<div class="stat"><div class="n">3</div><div class="l">Teams</div></div>
+<div class="stat"><div class="n">40</div><div class="l">Days</div></div>
+<div class="stat"><div class="n">10</div><div class="l">Sites</div></div>
+<div class="stat"><div class="n">4</div><div class="l">Partners</div></div>
+<div class="stat"><div class="n">21</div><div class="l">To the Gal&aacute;pagos</div></div>
+</div>
+</header>
 
-<p>Thirty-nine participants travel in three teams (Engineering, Linguistics, and Biology) that move
-together for the first half of the program, split into separate tracks for twelve days, and rejoin in
-Quito on June 14. An opt-in group of 21 continues to the Galápagos before flying home.</p>
-
-<h3>Academic aims</h3>
-<ol>
+<section id="program">
+<p class="eyebrow">The program</p>
+<h2>Four aims, one small country</h2>
+<p class="sub">Everything in the itinerary hangs off these four threads, and each partner is asked
+to propose program content against them rather than just quote a price.</p>
+<ol class="fancy">
 <li>Engagement with the history and culture of Ecuador, from pre-Columbian through post-colonial to the modern era.</li>
 <li>The full range of biomes within a small national footprint: upper Amazon basin, cloud forest, highlands, glacial mountains, coastal regions, and tropical islands.</li>
 <li>The water cycle, observed across those biomes, topographies, and geographies.</li>
@@ -81,37 +166,46 @@ Quito on June 14. An opt-in group of 21 continues to the Galápagos before flyin
 </ol>
 
 <h3>Who is traveling</h3>
-<div class="tw"><table>
-<thead><tr><th>Team</th><th>Students</th><th>Non-students</th><th>Total</th></tr></thead>
+<div class="tw"><table class="teams">
+<thead><tr><th>Team</th><th class="num">Students</th><th class="num">Non-students</th><th class="num">Total</th></tr></thead>
 <tbody>
-<tr><td class="topic">Engineering</td><td>10</td><td>2</td><td>12</td></tr>
-<tr><td class="topic">Linguistics</td><td>8</td><td>3</td><td>11</td></tr>
-<tr><td class="topic">Biology</td><td>12</td><td>4</td><td>16</td></tr>
-<tr><td class="topic">All teams</td><td>30</td><td>9</td><td>39</td></tr>
+<tr><td class="topic">Engineering</td><td class="num">10</td><td class="num">2</td><td class="num">12</td></tr>
+<tr><td class="topic">Linguistics</td><td class="num">8</td><td class="num">3</td><td class="num">11</td></tr>
+<tr><td class="topic">Biology</td><td class="num">12</td><td class="num">4</td><td class="num">16</td></tr>
+<tr><td class="topic">All teams</td><td class="num">30</td><td class="num">9</td><td class="num">39</td></tr>
 </tbody></table></div>
 <p class="caption">Headcounts are best estimates. Final numbers will be confirmed once the program is locked.</p>
+</section>
 
-<h2 id="calendar">Calendar at a glance</h2>
-<p>Each day is colored by the partner responsible. E, B, and L mark the Engineering, Biology, and
-Linguistics teams when they are apart. Dashed outlines are Galápagos dates still to be proposed by USFQ.</p>
+<section id="calendar">
+<p class="eyebrow">Calendar</p>
+<h2>Six weeks at a glance</h2>
+<p class="sub">Each day is colored by the partner responsible. E, B, and L mark the Engineering,
+Biology, and Linguistics teams when they are apart. Dashed outlines are Gal&aacute;pagos dates
+still to be proposed by USFQ.</p>
 <div class="legend">
 <span class="chip usfq">USFQ</span>
 <span class="chip iy">Iyarina Field School</span>
 <span class="chip nx">Nature Experience</span>
 <span class="chip byu">BYU</span>
-<span class="chip pend" style="color:#4A4A4A">dates pending proposal</span>
+<span class="chip pend" style="color:var(--muted)">dates pending proposal</span>
 </div>
+<div class="tw">
 <h3>May 2027</h3><div class="cal"><div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="dc off"><div class="dn">1</div></div><div class="dc off"><div class="dn">2</div></div><div class="dc off"><div class="dn">3</div></div><div class="dc off"><div class="dn">4</div></div><div class="dc off"><div class="dn">5</div></div><div class="dc off"><div class="dn">6</div></div><div class="dc off"><div class="dn">7</div></div><div class="dc off"><div class="dn">8</div></div><div class="dc off"><div class="dn">9</div></div><div class="dc off"><div class="dn">10</div></div><div class="dc off"><div class="dn">11</div></div><div class="dc off"><div class="dn">12</div></div><div class="dc off"><div class="dn">13</div></div><div class="dc"><div class="dn">14</div><div class="chip byu">Arrivals begin</div></div><div class="dc"><div class="dn">15</div><div class="chip byu">Arrivals</div></div><div class="dc"><div class="dn">16</div><div class="chip byu">Church, Quito</div></div><div class="dc"><div class="dn">17</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">18</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">19</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">20</div><div class="chip byu">Travel to Iyarina</div></div><div class="dc"><div class="dn">21</div><div class="chip iy">Iyarina orientation</div></div><div class="dc"><div class="dn">22</div><div class="chip iy">Canoe to Geyapare</div></div><div class="dc"><div class="dn">23</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">24</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">25</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">26</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">27</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">28</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">29</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">30</div><div class="chip iy">Return to Iyarina</div></div><div class="dc"><div class="dn">31</div><div class="chip iy">Iyarina</div></div></div><h3>June 2027</h3><div class="cal"><div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div></div><div></div><div class="dc"><div class="dn">1</div><div class="chip iy">Iyarina</div></div><div class="dc"><div class="dn">2</div><div class="chip nx">E+B to Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">3</div><div class="chip nx">E+B Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">4</div><div class="chip nx">E+B Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">5</div><div class="chip nx">B to Choco</div><div class="chip nx">E to Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">6</div><div class="chip nx">B Choco</div><div class="chip nx">E Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">7</div><div class="chip usfq">B Tandayapa hand-off</div><div class="chip nx">E Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">8</div><div class="chip usfq">B Tandayapa</div><div class="chip nx">E hand-off, evening</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">9</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">10</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">11</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">12</div><div class="chip usfq">E+B to Otavalo</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">13</div><div class="chip usfq">E+B Otavalo</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">14</div><div class="chip usfq">All to Quito</div><div class="chip iy">L to Quito</div></div><div class="dc"><div class="dn">15</div><div class="chip usfq pend">21 to Galápagos</div><div class="chip byu">18 fly home</div></div><div class="dc"><div class="dn">16</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">17</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">18</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">19</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">20</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">21</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">22</div><div class="chip usfq pend">Galápagos, fly home</div></div><div class="dc off"><div class="dn">23</div></div><div class="dc off"><div class="dn">24</div></div><div class="dc off"><div class="dn">25</div></div><div class="dc off"><div class="dn">26</div></div><div class="dc off"><div class="dn">27</div></div><div class="dc off"><div class="dn">28</div></div><div class="dc off"><div class="dn">29</div></div><div class="dc off"><div class="dn">30</div></div></div>
+</div>
+</section>
 
-<h2 id="itinerary">Day by day</h2>
-<p>Drawn from the working master schedule. The colored band under each activity shows the partner
-responsible for that team that day. Sundays keep mornings free for a BYU-led worship service,
-with light cultural or reflective activities in the afternoon.</p>
+<section id="itinerary">
+<p class="eyebrow">Day by day</p>
+<h2>One row per day, straight from the master schedule</h2>
+<p class="sub">The colored band under each activity shows the partner responsible for that team
+that day. Sundays keep mornings free for a BYU-led worship service, with light cultural or
+reflective activities in the afternoon.</p>
 <div class="legend">
-<span><span class="sw" style="background:#ED1C24"></span>USFQ</span>
-<span><span class="sw" style="background:#F06D0A"></span>Iyarina Field School</span>
-<span><span class="sw" style="background:#5B9C48"></span>Nature Experience</span>
-<span><span class="sw" style="background:#002E5D"></span>BYU</span>
+<span><span class="sw" style="background:var(--usfq)"></span>USFQ</span>
+<span><span class="sw" style="background:var(--iy)"></span>Iyarina Field School</span>
+<span><span class="sw" style="background:var(--nx)"></span>Nature Experience</span>
+<span><span class="sw" style="background:var(--byu)"></span>BYU</span>
 </div>
 <div class="tw"><table>
 <thead><tr><th>Date</th><th>Engineering</th><th>Linguistics</th><th>Biology</th><th>Notes</th></tr></thead>
@@ -166,19 +260,25 @@ with light cultural or reflective activities in the afternoon.</p>
 <tr><td class="date">Mon, Jun 21</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Dates to be proposed by USFQ</td></tr>
 <tr><td class="date">Tue, Jun 22</td><td colspan="3" class="act b-usfq">All teams: Depart San Cristobal for the US - end of program</td><td class="note">Return date to be proposed by USFQ</td></tr>
 </tbody></table></div>
+</section>
 
-<h2 id="partners">Partners and scope</h2>
-<p>Three requests for proposal were drafted on August 27, 2026, one per partner. Each asks the partner
-to propose program content against the academic aims (not just quote a price), to price in whatever
+<section id="partners">
+<p class="eyebrow">Partners</p>
+<h2>Who runs what</h2>
+<p class="sub">Three requests for proposal were drafted on August 27, 2026, one per partner.
+Each asks the partner to propose program content against the academic aims, to price in whatever
 structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
-<h3>USFQ (Universidad San Francisco de Quito)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Quito orientation</td><td>17-19 May</td><td>All teams</td><td>39</td><td>Program activities and local transport: Cumbaya campus, historic city center, science and cultural sites</td></tr><tr><td class="topic">Tandayapa Field Station</td><td>7-12 Jun</td><td>Eng + Bio</td><td>28</td><td>Housing, meals, logistics and program at Tandayapa from the Nature Experience hand-off</td></tr><tr><td class="topic">Otavalo</td><td>12-14 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport, housing, meals and cultural program, then return to Quito on 14 Jun</td></tr><tr><td class="topic">Quito overnight</td><td>14 Jun</td><td>All teams</td><td>39</td><td>Housing for the night of 14 June</td></tr><tr><td class="topic">Galapagos</td><td>15-22 Jun</td><td>Opt-in group</td><td>21</td><td>Flights Quito to San Cristobal, housing, meals, logistics and full program, then departure</td></tr></tbody></table></div>
-<h3>Iyarina Field School</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Iyarina and Geyapare</td><td>20 May - 2 Jun</td><td>All teams</td><td>39</td><td>Housing, meals, logistics and program at Iyarina; canoe travel to and from Geyapare; Geyapare program 22-30 May</td></tr><tr><td class="topic">Iyarina, second stay</td><td>2-14 Jun</td><td>Ling</td><td>11</td><td>Housing, meals, logistics and program for the Linguistics team</td></tr><tr><td class="topic">Iyarina to Quito</td><td>14 Jun</td><td>Ling</td><td>11</td><td>Ground transport to Quito</td></tr></tbody></table></div>
-<h3>Nature Experience (Nature Experience Cia. Ltda.)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Papallacta</td><td>2-4 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport from Iyarina, housing, meals and program: high-elevation water systems and species collection</td></tr><tr><td class="topic">Un Poco de Choco to Tandayapa</td><td>5-7 Jun</td><td>Bio</td><td>16</td><td>Transport, housing, meals and program, ending with hand-off to USFQ at Tandayapa on 7 Jun</td></tr><tr><td class="topic">Antisana and water infrastructure</td><td>5-8 Jun</td><td>Eng</td><td>12</td><td>Transport, housing, meals and program: hydroelectric dam, other water infrastructure and the Antisana region, ending with hand-off to USFQ at Tandayapa</td></tr></tbody></table></div>
-<h3>What BYU keeps</h3><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">International airfare</td><td>14 May and return</td><td>All teams</td><td>39</td><td>Round-trip airfare to and from Quito</td></tr><tr><td class="topic">Quito arrival</td><td>14-19 May</td><td>All teams</td><td>39</td><td>Housing in Quito, church attendance on 16 May</td></tr><tr><td class="topic">Quito to Iyarina</td><td>20 May</td><td>All teams</td><td>39</td><td>Ground transport to Iyarina Field School</td></tr></tbody></table></div>
+<h3><span class="key" style="background:#ED1C24"></span>USFQ (Universidad San Francisco de Quito)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Quito orientation</td><td class="when">17-19 May</td><td class="when">All teams</td><td class="num">39</td><td>Program activities and local transport: Cumbaya campus, historic city center, science and cultural sites</td></tr><tr><td class="topic">Tandayapa Field Station</td><td class="when">7-12 Jun</td><td class="when">Eng + Bio</td><td class="num">28</td><td>Housing, meals, logistics and program at Tandayapa from the Nature Experience hand-off</td></tr><tr><td class="topic">Otavalo</td><td class="when">12-14 Jun</td><td class="when">Eng + Bio</td><td class="num">28</td><td>Transport, housing, meals and cultural program, then return to Quito on 14 Jun</td></tr><tr><td class="topic">Quito overnight</td><td class="when">14 Jun</td><td class="when">All teams</td><td class="num">39</td><td>Housing for the night of 14 June</td></tr><tr><td class="topic">Galapagos</td><td class="when">15-22 Jun</td><td class="when">Opt-in group</td><td class="num">21</td><td>Flights Quito to San Cristobal, housing, meals, logistics and full program, then departure</td></tr></tbody></table></div>
+<h3><span class="key" style="background:#F06D0A"></span>Iyarina Field School</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Iyarina and Geyapare</td><td class="when">20 May - 2 Jun</td><td class="when">All teams</td><td class="num">39</td><td>Housing, meals, logistics and program at Iyarina; canoe travel to and from Geyapare; Geyapare program 22-30 May</td></tr><tr><td class="topic">Iyarina, second stay</td><td class="when">2-14 Jun</td><td class="when">Ling</td><td class="num">11</td><td>Housing, meals, logistics and program for the Linguistics team</td></tr><tr><td class="topic">Iyarina to Quito</td><td class="when">14 Jun</td><td class="when">Ling</td><td class="num">11</td><td>Ground transport to Quito</td></tr></tbody></table></div>
+<h3><span class="key" style="background:#5B9C48"></span>Nature Experience (Nature Experience Cia. Ltda.)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Papallacta</td><td class="when">2-4 Jun</td><td class="when">Eng + Bio</td><td class="num">28</td><td>Transport from Iyarina, housing, meals and program: high-elevation water systems and species collection</td></tr><tr><td class="topic">Un Poco de Choco to Tandayapa</td><td class="when">5-7 Jun</td><td class="when">Bio</td><td class="num">16</td><td>Transport, housing, meals and program, ending with hand-off to USFQ at Tandayapa on 7 Jun</td></tr><tr><td class="topic">Antisana and water infrastructure</td><td class="when">5-8 Jun</td><td class="when">Eng</td><td class="num">12</td><td>Transport, housing, meals and program: hydroelectric dam, other water infrastructure and the Antisana region, ending with hand-off to USFQ at Tandayapa</td></tr></tbody></table></div>
+<h3><span class="key" style="background:#002E5D"></span>What BYU keeps</h3><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">International airfare</td><td class="when">14 May and return</td><td class="when">All teams</td><td class="num">39</td><td>Round-trip airfare to and from Quito</td></tr><tr><td class="topic">Quito arrival</td><td class="when">14-19 May</td><td class="when">All teams</td><td class="num">39</td><td>Housing in Quito, church attendance on 16 May</td></tr><tr><td class="topic">Quito to Iyarina</td><td class="when">20 May</td><td class="when">All teams</td><td class="num">39</td><td>Ground transport to Iyarina Field School</td></tr></tbody></table></div>
+</section>
 
-<h2 id="decisions">Decisions and open items</h2>
-<p>Every planning question now has a disposition: decided by BYU, or delegated to a partner inside its
-RFP and awaiting the proposal.</p>
+<section id="decisions">
+<p class="eyebrow">Decisions</p>
+<h2>Every question has a disposition</h2>
+<p class="sub">Decided by BYU, or delegated to a partner inside its RFP and awaiting the proposal.
+The workbook&rsquo;s Open Questions tab is the canonical decision log.</p>
 <div class="tw"><table>
 <thead><tr><th>Topic</th><th>Decision or ask</th><th>Status</th></tr></thead>
 <tbody>
@@ -195,19 +295,53 @@ RFP and awaiting the proposal.</p>
 <tr><td class="topic">Water cycle thread</td><td>All three partners to propose sites, measurements, and equipment on their legs.</td><td><span class="pill waiting">Awaiting proposals</span></td></tr>
 <tr><td class="topic">Cost exclusions</td><td>Each proposal must itemize what its price excludes.</td><td><span class="pill waiting">Awaiting proposals</span></td></tr>
 </tbody></table></div>
+</section>
 
-<h2 id="next">Process and next steps</h2>
-<ol>
+<section id="next">
+<p class="eyebrow">Next steps</p>
+<h2>Where this goes from here</h2>
+<ol class="fancy">
 <li><b>Done:</b> working master schedule, partner scopes, and the three RFPs (drafted August 27, 2026).</li>
-<li><b>Now:</b> co-directors review this plan and confirm the decisions above, especially dates, hand-offs, the Sunday policy, and the Galápagos opt-in approach.</li>
+<li><b>Now:</b> co-directors review this plan and confirm the decisions above, especially dates, hand-offs, the Sunday policy, and the Gal&aacute;pagos opt-in approach.</li>
 <li>Send each RFP with a cover message carrying contact details and response timing.</li>
-<li>Receive proposals; resolve the four items marked awaiting proposal (Galápagos dates, the Linguistics program, water-cycle sites and equipment, and cost exclusions).</li>
+<li>Receive proposals; resolve the four items marked awaiting proposal (Gal&aacute;pagos dates, the Linguistics program, water-cycle sites and equipment, and cost exclusions).</li>
 <li>Contract with partners and build the all-in student cost from the itemized exclusions.</li>
-<li>Open program registration, with the Galápagos opt-in (first-come with deposit) committed at sign-up.</li>
+<li>Open program registration, with the Gal&aacute;pagos opt-in (first-come with deposit) committed at sign-up.</li>
 </ol>
 
-<p class="caption">Prepared by Andrew South, Civil and Construction Engineering, Brigham Young University.
+<p class="caption foot">Prepared by Andrew South, Civil and Construction Engineering, Brigham Young University.
 Generated from the working master schedule; this page is informational and not an offer or itinerary commitment.</p>
-</div>
+</section>
+</div></main>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sections = [].slice.call(document.querySelectorAll('main section, header.hero'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    sections.forEach(function (s) { s.classList.add('reveal'); ro.observe(s); });
+  }
+  var links = [].slice.call(document.querySelectorAll('nav a.nl[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = byId[e.target.id];
+        if (!a) return;
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('on'); });
+          a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { if (s.id) spy.observe(s); });
+  }
+})();
+</script>
+
 </body>
 </html>
