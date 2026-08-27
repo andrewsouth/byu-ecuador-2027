@@ -28,7 +28,7 @@ def esc(v):
 PARTNERS = {
     "byu": ("BYU", "#002E5D"),
     "usfq": ("USFQ", "#ED1C24"),
-    "iy": ("Iyarina Field School", "#29570C"),
+    "iy": ("Iyarina Field School", "#F06D0A"),
     "nx": ("Nature Experience", "#5B9C48"),
 }
 
@@ -249,14 +249,14 @@ ol li, ul li {{ margin:6px 0; }}
 .dn {{ font-size:12px; color:var(--gray); }}
 .chip {{ font-size:11.5px; line-height:1.35; padding:1px 5px 1px 7px; border-radius:0 4px 4px 0; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
 .chip.usfq {{ background:#FBE5E6; color:#8E1014; border-left:3px solid #ED1C24; }}
-.chip.iy {{ background:#E6ECDF; color:#29570C; border-left:3px solid #29570C; }}
+.chip.iy {{ background:#FCE9DA; color:#8F3F04; border-left:3px solid #F06D0A; }}
 .chip.nx {{ background:#EAF3E3; color:#3C6B2F; border-left:3px solid #5B9C48; }}
 .chip.byu {{ background:#E3E9F0; color:#002E5D; border-left:3px solid #002E5D; }}
 .chip.pend {{ outline:2px dashed #9AA4AD; outline-offset:-2px; }}
 td.act {{ border-bottom:6px solid var(--hair); }}
 td.b-byu {{ border-bottom-color:#002E5D; }}
 td.b-usfq {{ border-bottom-color:#ED1C24; }}
-td.b-iy {{ border-bottom-color:#29570C; }}
+td.b-iy {{ border-bottom-color:#F06D0A; }}
 td.b-nx {{ border-bottom-color:#5B9C48; }}
 .sw {{ display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:5px; }}
 .legend {{ display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:13px; color:var(--gray); }}
@@ -317,7 +317,7 @@ responsible for that team that day. Sundays keep mornings free for a BYU-led wor
 with light cultural or reflective activities in the afternoon.</p>
 <div class="legend">
 <span><span class="sw" style="background:#ED1C24"></span>USFQ</span>
-<span><span class="sw" style="background:#29570C"></span>Iyarina Field School</span>
+<span><span class="sw" style="background:#F06D0A"></span>Iyarina Field School</span>
 <span><span class="sw" style="background:#5B9C48"></span>Nature Experience</span>
 <span><span class="sw" style="background:#002E5D"></span>BYU</span>
 </div>
