@@ -237,7 +237,7 @@ nav { position:sticky; top:0; background:color-mix(in srgb, var(--paper) 86%, tr
       backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
       border-bottom:1px solid var(--line); z-index:10; }
 nav .wrap { display:flex; flex-wrap:wrap; gap:4px 22px; align-items:baseline; padding-top:13px; padding-bottom:13px; }
-.brand { font-family:Fraunces, Georgia, serif; font-weight:700; font-size:16px;
+.brand { font-family:Fraunces, Georgia, serif; font-weight:700; font-size:15px;
          color:var(--ink); text-decoration:none; margin-right:12px; }
 nav a.nl { font-size:13px; color:var(--muted); text-decoration:none; padding:2px 0;
            border-bottom:2px solid transparent; }
@@ -369,7 +369,7 @@ def shell(title, active, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Site"><div class="wrap"><a class="brand" href="index.html">BYU Ecuador 2027</a>
+<nav aria-label="Site"><div class="wrap"><a class="brand" href="index.html">Ecuador Sustainable Development &amp; Biodiversity</a>
 {nav}
 </div></nav>
 <main id="main"><div class="wrap">
@@ -384,11 +384,11 @@ def shell(title, active, body):
 index_body = f"""
 <header class="hero" id="overview">
 <p class="eyebrow">May 14 to June 22, 2027 &middot; Quito &middot; Amazon &middot; Andes &middot; Gal&aacute;pagos</p>
-<h1>Thirty-nine people, forty days, every biome Ecuador has.</h1>
-<p class="lede">The BYU interdisciplinary sustainable development study abroad sends
-<strong>three teams</strong> (Engineering, Linguistics, and Biology) through Ecuador together,
-splits them into separate tracks for twelve days, and regathers everyone in Quito on June 14.
-An opt-in group of 21 continues to the Gal&aacute;pagos before flying home.</p>
+<h1>Ecuador Sustainable Development &amp; Biodiversity</h1>
+<p class="lede"><strong>Thirty-nine people, forty days, every biome Ecuador has.</strong>
+This BYU interdisciplinary study abroad sends three teams (Engineering, Linguistics, and Biology)
+through Ecuador together, splits them into separate tracks for twelve days, and regathers everyone
+in Quito on June 14. An opt-in group of 21 continues to the Gal&aacute;pagos before flying home.</p>
 <p class="caption">Working plan for co-director review. Updated {UPDATED}. Please send corrections and confirmations to Andrew South.</p>
 <div class="stats">
 <div class="stat"><div class="n">39</div><div class="l">Travelers</div></div>
@@ -476,6 +476,43 @@ still to be proposed by USFQ. The full schedule, one row per day, is on the
 Each asks the partner to propose program content against the academic aims, to price in whatever
 structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
 {partners_html}
+</section>
+
+<section id="students">
+<p class="eyebrow">For students</p>
+<h2>Courses, cost, and how to apply</h2>
+<p class="sub">From the BYU International Study Programs flyer for Spring 2027. Students apply at
+kennedy.byu.edu/isp-apply; the application deadline is <strong>October 16</strong>, with interviews
+after the application is complete.</p>
+
+<h3>Courses (6 credits)</h3>
+<p>Everyone takes UNIV 210R, Topics in Global and Cultural Awareness. Each student adds one
+disciplinary course: UNIV 216R (Topics in Biological Sciences), Bio 120 (Field Biology),
+CCE 120 (Sustainable Infrastructure), or Ling 110 (Introduction to Human Language) &mdash;
+each carrying GE credit, and major credit for Biology, Civil and Construction, and Linguistics
+students respectively. Accepted students also take IAS 201R, a one-credit cross-cultural
+preparation course, in the second block of winter 2027.</p>
+
+<h3>Cost</h3>
+<p>The preliminary program fee is <strong>$5,500 to $5,900</strong> for the base trip, or
+<strong>$6,900 to $7,300</strong> with the optional Gal&aacute;pagos experience. That includes
+undergraduate tuition, housing, most meals, and international health insurance; it does not
+include airfare, some meals, or personal expenses. Students book their own flights through
+BYU Travel. Regular scholarships, Pell Grants, and federal loans apply, and completing the
+financial-aid section of the ISP application puts students in consideration for a study
+abroad scholarship.</p>
+
+<h3>Housing</h3>
+<p>Field stations throughout Ecuador, with primitive cabin accommodations (limited electricity
+and running water) during the Amazon legs. The program begins and ends in the historic district
+of Quito.</p>
+
+<h3>Faculty directors</h3>
+<p>Seth Bybee (Biology), Andrew South (Civil and Construction Engineering), and George Handley
+(Global Environmental Studies).</p>
+<p class="caption">The ISP flyer lists approximate dates of May 19 to June 16, with the
+Gal&aacute;pagos return about June 23; this site shows the working operational plan
+(May 14 to June 22), which the co-directors are reconciling with the published listing.</p>
 {FOOT}
 </section>
 
@@ -508,7 +545,7 @@ reflective activities in the afternoon.</p>
 </section>
 """
 
-OUT.write_text(shell("BYU Ecuador 2027", None, index_body), encoding="utf-8")
+OUT.write_text(shell("Ecuador Sustainable Development & Biodiversity", None, index_body), encoding="utf-8")
 OUT2 = Path(__file__).parent / "itinerary.html"
-OUT2.write_text(shell("Ecuador 2027 Day by Day", "Day by day", itinerary_body), encoding="utf-8")
+OUT2.write_text(shell("Day by Day, Ecuador Sustainable Development & Biodiversity", "Day by day", itinerary_body), encoding="utf-8")
 print(f"wrote {OUT} and {OUT2}")
