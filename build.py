@@ -267,7 +267,7 @@ td.b-nx {{ border-bottom-color:#5B9C48; }}
 <body>
 <nav><div class="wrap"><b>BYU Ecuador 2027</b>
 <a href="#overview">Overview</a> <a href="#calendar">Calendar</a>
-<a href="#itinerary">Day by day</a> <a href="#partners">Partners</a>
+<a href="#itinerary">Day by day</a> <a href="map.html">Program map</a> <a href="#partners">Partners</a>
 <a href="#decisions">Decisions</a> <a href="#next">Next steps</a>
 </div></nav>
 <div class="wrap">
