@@ -19,7 +19,36 @@ wb = openpyxl.load_workbook(XLSX, data_only=False)
 
 
 def esc(v):
-    return html.escape(str(v)) if v is not None else ""
+    if v is None:
+        return ""
+    return html.escape(str(v).replace("NatEx", "Nature Experience"))
+
+
+# Partner band colors, taken from each organization's own branding
+PARTNERS = {
+    "byu": ("BYU", "#002E5D"),
+    "usfq": ("USFQ", "#ED1C24"),
+    "iy": ("Iyarina Field School", "#29570C"),
+    "nx": ("Nature Experience", "#5B9C48"),
+}
+
+
+def partner_for(d, team):
+    """Which partner runs this team's day (drives the color bands)."""
+    m, day = d.month, d.day
+    if m == 5:
+        if day <= 16 or day == 20:
+            return "byu"
+        if day <= 19:
+            return "usfq"
+        return "iy"
+    if team == "ling":
+        return "iy" if day <= 14 else "usfq"
+    if day == 1:
+        return "iy"
+    if team == "eng":
+        return "nx" if day <= 8 else "usfq"
+    return "nx" if day <= 6 else "usfq"  # bio
 
 
 # ---------------------------------------------------------------- itinerary
@@ -44,20 +73,23 @@ last_phase = None
 for d in days:
     if d["phase"] != last_phase:
         itin_rows.append(
-            f'<tr class="phase"><td colspan="6">{esc(d["phase"])}</td></tr>')
+            f'<tr class="phase"><td colspan="5">{esc(d["phase"])}</td></tr>')
         last_phase = d["phase"]
     sunday = d["date"].weekday() == 6
     cls = ' class="sun"' if sunday else ""
     datecell = d["date"].strftime("%a, %b %-d")
     note = esc(d["notes"])
-    if d["eng"] == d["ling"] == d["bio"]:
-        teams = f'<td colspan="3" class="all">All teams: {esc(d["eng"])}</td>'
+    pe, pl, pb = (partner_for(d["date"], t) for t in ("eng", "ling", "bio"))
+    if d["eng"] == d["ling"] == d["bio"] and pe == pl == pb:
+        teams = (f'<td colspan="3" class="act b-{pe}">'
+                 f'All teams: {esc(d["eng"])}</td>')
     else:
-        teams = (f'<td>{esc(d["eng"])}</td><td>{esc(d["ling"])}</td>'
-                 f'<td>{esc(d["bio"])}</td>')
+        teams = (f'<td class="act b-{pe}">{esc(d["eng"])}</td>'
+                 f'<td class="act b-{pl}">{esc(d["ling"])}</td>'
+                 f'<td class="act b-{pb}">{esc(d["bio"])}</td>')
     itin_rows.append(
         f'<tr{cls}><td class="date">{datecell}</td>{teams}'
-        f'<td>{esc(d["lead"])}</td><td class="note">{note}</td></tr>')
+        f'<td class="note">{note}</td></tr>')
 itinerary_table = "\n".join(itin_rows)
 
 # ---------------------------------------------------------------- decisions
@@ -97,7 +129,7 @@ for r in range(5, ps.max_row + 1):
 PARTNER_TITLES = {
     "USFQ": "USFQ (Universidad San Francisco de Quito)",
     "Iyarina": "Iyarina Field School",
-    "NatEx": "NatEx (Nature Expeditions)",
+    "NatEx": "Nature Experience (Nature Experience Cia. Ltda.)",
     "BYU": "What BYU keeps",
 }
 scope_html = []
@@ -215,12 +247,18 @@ ol li, ul li {{ margin:6px 0; }}
 .dc {{ border:1px solid var(--hair); border-radius:4px; min-height:74px; padding:4px 5px; }}
 .dc.off {{ background:#FAFAFB; }}
 .dn {{ font-size:12px; color:var(--gray); }}
-.chip {{ font-size:11.5px; line-height:1.35; padding:1px 5px; border-radius:4px; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
-.chip.usfq {{ background:#E3ECFA; color:#0B3B8C; }}
-.chip.iy {{ background:#E4F2E7; color:#1E5B31; }}
-.chip.nx {{ background:#FBF0DC; color:#7A5410; }}
-.chip.byu {{ background:#EFF1F2; color:#4A4A4A; }}
+.chip {{ font-size:11.5px; line-height:1.35; padding:1px 5px 1px 7px; border-radius:0 4px 4px 0; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+.chip.usfq {{ background:#FBE5E6; color:#8E1014; border-left:3px solid #ED1C24; }}
+.chip.iy {{ background:#E6ECDF; color:#29570C; border-left:3px solid #29570C; }}
+.chip.nx {{ background:#EAF3E3; color:#3C6B2F; border-left:3px solid #5B9C48; }}
+.chip.byu {{ background:#E3E9F0; color:#002E5D; border-left:3px solid #002E5D; }}
 .chip.pend {{ outline:2px dashed #9AA4AD; outline-offset:-2px; }}
+td.act {{ border-bottom:6px solid var(--hair); }}
+td.b-byu {{ border-bottom-color:#002E5D; }}
+td.b-usfq {{ border-bottom-color:#ED1C24; }}
+td.b-iy {{ border-bottom-color:#29570C; }}
+td.b-nx {{ border-bottom-color:#5B9C48; }}
+.sw {{ display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:5px; }}
 .legend {{ display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:13px; color:var(--gray); }}
 .legend .chip {{ margin:0; }}
 @media (max-width:720px) {{ .cal {{ font-size:10px; }} .chip {{ font-size:10px; }} }}
@@ -267,17 +305,24 @@ Linguistics teams when they are apart. Dashed outlines are Galápagos dates stil
 <div class="legend">
 <span class="chip usfq">USFQ</span>
 <span class="chip iy">Iyarina Field School</span>
-<span class="chip nx">NatEx (Nature Expeditions)</span>
+<span class="chip nx">Nature Experience</span>
 <span class="chip byu">BYU</span>
 <span class="chip pend" style="color:#4A4A4A">dates pending proposal</span>
 </div>
 {calendar_html}
 
 <h2 id="itinerary">Day by day</h2>
-<p>Drawn from the working master schedule. Sundays keep mornings free for a BYU-led worship service,
+<p>Drawn from the working master schedule. The colored band under each activity shows the partner
+responsible for that team that day. Sundays keep mornings free for a BYU-led worship service,
 with light cultural or reflective activities in the afternoon.</p>
+<div class="legend">
+<span><span class="sw" style="background:#ED1C24"></span>USFQ</span>
+<span><span class="sw" style="background:#29570C"></span>Iyarina Field School</span>
+<span><span class="sw" style="background:#5B9C48"></span>Nature Experience</span>
+<span><span class="sw" style="background:#002E5D"></span>BYU</span>
+</div>
 <div class="tw"><table>
-<thead><tr><th>Date</th><th>Engineering</th><th>Linguistics</th><th>Biology</th><th>Lead partner</th><th>Notes</th></tr></thead>
+<thead><tr><th>Date</th><th>Engineering</th><th>Linguistics</th><th>Biology</th><th>Notes</th></tr></thead>
 <tbody>
 {itinerary_table}
 </tbody></table></div>

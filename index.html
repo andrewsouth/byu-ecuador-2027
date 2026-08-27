@@ -39,12 +39,18 @@ ol li, ul li { margin:6px 0; }
 .dc { border:1px solid var(--hair); border-radius:4px; min-height:74px; padding:4px 5px; }
 .dc.off { background:#FAFAFB; }
 .dn { font-size:12px; color:var(--gray); }
-.chip { font-size:11.5px; line-height:1.35; padding:1px 5px; border-radius:4px; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.chip.usfq { background:#E3ECFA; color:#0B3B8C; }
-.chip.iy { background:#E4F2E7; color:#1E5B31; }
-.chip.nx { background:#FBF0DC; color:#7A5410; }
-.chip.byu { background:#EFF1F2; color:#4A4A4A; }
+.chip { font-size:11.5px; line-height:1.35; padding:1px 5px 1px 7px; border-radius:0 4px 4px 0; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.chip.usfq { background:#FBE5E6; color:#8E1014; border-left:3px solid #ED1C24; }
+.chip.iy { background:#E6ECDF; color:#29570C; border-left:3px solid #29570C; }
+.chip.nx { background:#EAF3E3; color:#3C6B2F; border-left:3px solid #5B9C48; }
+.chip.byu { background:#E3E9F0; color:#002E5D; border-left:3px solid #002E5D; }
 .chip.pend { outline:2px dashed #9AA4AD; outline-offset:-2px; }
+td.act { border-bottom:6px solid var(--hair); }
+td.b-byu { border-bottom-color:#002E5D; }
+td.b-usfq { border-bottom-color:#ED1C24; }
+td.b-iy { border-bottom-color:#29570C; }
+td.b-nx { border-bottom-color:#5B9C48; }
+.sw { display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:5px; }
 .legend { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; font-size:13px; color:var(--gray); }
 .legend .chip { margin:0; }
 @media (max-width:720px) { .cal { font-size:10px; } .chip { font-size:10px; } }
@@ -91,76 +97,83 @@ Linguistics teams when they are apart. Dashed outlines are Galápagos dates stil
 <div class="legend">
 <span class="chip usfq">USFQ</span>
 <span class="chip iy">Iyarina Field School</span>
-<span class="chip nx">NatEx (Nature Expeditions)</span>
+<span class="chip nx">Nature Experience</span>
 <span class="chip byu">BYU</span>
 <span class="chip pend" style="color:#4A4A4A">dates pending proposal</span>
 </div>
 <h3>May 2027</h3><div class="cal"><div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="dc off"><div class="dn">1</div></div><div class="dc off"><div class="dn">2</div></div><div class="dc off"><div class="dn">3</div></div><div class="dc off"><div class="dn">4</div></div><div class="dc off"><div class="dn">5</div></div><div class="dc off"><div class="dn">6</div></div><div class="dc off"><div class="dn">7</div></div><div class="dc off"><div class="dn">8</div></div><div class="dc off"><div class="dn">9</div></div><div class="dc off"><div class="dn">10</div></div><div class="dc off"><div class="dn">11</div></div><div class="dc off"><div class="dn">12</div></div><div class="dc off"><div class="dn">13</div></div><div class="dc"><div class="dn">14</div><div class="chip byu">Arrivals begin</div></div><div class="dc"><div class="dn">15</div><div class="chip byu">Arrivals</div></div><div class="dc"><div class="dn">16</div><div class="chip byu">Church, Quito</div></div><div class="dc"><div class="dn">17</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">18</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">19</div><div class="chip usfq">Quito orientation</div></div><div class="dc"><div class="dn">20</div><div class="chip byu">Travel to Iyarina</div></div><div class="dc"><div class="dn">21</div><div class="chip iy">Iyarina orientation</div></div><div class="dc"><div class="dn">22</div><div class="chip iy">Canoe to Geyapare</div></div><div class="dc"><div class="dn">23</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">24</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">25</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">26</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">27</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">28</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">29</div><div class="chip iy">Geyapare</div></div><div class="dc"><div class="dn">30</div><div class="chip iy">Return to Iyarina</div></div><div class="dc"><div class="dn">31</div><div class="chip iy">Iyarina</div></div></div><h3>June 2027</h3><div class="cal"><div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div><div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div><div class="dh">Sat</div><div></div><div></div><div class="dc"><div class="dn">1</div><div class="chip iy">Iyarina</div></div><div class="dc"><div class="dn">2</div><div class="chip nx">E+B to Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">3</div><div class="chip nx">E+B Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">4</div><div class="chip nx">E+B Papallacta</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">5</div><div class="chip nx">B to Choco</div><div class="chip nx">E to Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">6</div><div class="chip nx">B Choco</div><div class="chip nx">E Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">7</div><div class="chip usfq">B Tandayapa hand-off</div><div class="chip nx">E Antisana</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">8</div><div class="chip usfq">B Tandayapa</div><div class="chip nx">E hand-off, evening</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">9</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">10</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">11</div><div class="chip usfq">E+B Tandayapa</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">12</div><div class="chip usfq">E+B to Otavalo</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">13</div><div class="chip usfq">E+B Otavalo</div><div class="chip iy">L Iyarina</div></div><div class="dc"><div class="dn">14</div><div class="chip usfq">All to Quito</div><div class="chip iy">L to Quito</div></div><div class="dc"><div class="dn">15</div><div class="chip usfq pend">21 to Galápagos</div><div class="chip byu">18 fly home</div></div><div class="dc"><div class="dn">16</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">17</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">18</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">19</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">20</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">21</div><div class="chip usfq pend">Galápagos</div></div><div class="dc"><div class="dn">22</div><div class="chip usfq pend">Galápagos, fly home</div></div><div class="dc off"><div class="dn">23</div></div><div class="dc off"><div class="dn">24</div></div><div class="dc off"><div class="dn">25</div></div><div class="dc off"><div class="dn">26</div></div><div class="dc off"><div class="dn">27</div></div><div class="dc off"><div class="dn">28</div></div><div class="dc off"><div class="dn">29</div></div><div class="dc off"><div class="dn">30</div></div></div>
 
 <h2 id="itinerary">Day by day</h2>
-<p>Drawn from the working master schedule. Sundays keep mornings free for a BYU-led worship service,
+<p>Drawn from the working master schedule. The colored band under each activity shows the partner
+responsible for that team that day. Sundays keep mornings free for a BYU-led worship service,
 with light cultural or reflective activities in the afternoon.</p>
+<div class="legend">
+<span><span class="sw" style="background:#ED1C24"></span>USFQ</span>
+<span><span class="sw" style="background:#29570C"></span>Iyarina Field School</span>
+<span><span class="sw" style="background:#5B9C48"></span>Nature Experience</span>
+<span><span class="sw" style="background:#002E5D"></span>BYU</span>
+</div>
 <div class="tw"><table>
-<thead><tr><th>Date</th><th>Engineering</th><th>Linguistics</th><th>Biology</th><th>Lead partner</th><th>Notes</th></tr></thead>
+<thead><tr><th>Date</th><th>Engineering</th><th>Linguistics</th><th>Biology</th><th>Notes</th></tr></thead>
 <tbody>
-<tr class="phase"><td colspan="6">Arrival</td></tr>
-<tr><td class="date">Fri, May 14</td><td colspan="3" class="all">All teams: Arrive Quito, evening</td><td>BYU</td><td class="note">Staggered arrivals across the evenings of 14 and 15 May (decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Sat, May 15</td><td colspan="3" class="all">All teams: Arrival buffer / rest</td><td>BYU</td><td class="note">Arrivals continue; buffer and rest for those already in Quito</td></tr>
-<tr class="sun"><td class="date">Sun, May 16</td><td colspan="3" class="all">All teams: Church and rest day</td><td>BYU</td><td class="note">BYU helps students attend church</td></tr>
-<tr class="phase"><td colspan="6">Quito orientation</td></tr>
-<tr><td class="date">Mon, May 17</td><td colspan="3" class="all">All teams: USFQ Cumbaya campus orientation and tour</td><td>USFQ</td><td class="note"></td></tr>
-<tr><td class="date">Tue, May 18</td><td colspan="3" class="all">All teams: Historic city center - pre-Columbian, colonial, modern</td><td>USFQ</td><td class="note"></td></tr>
-<tr><td class="date">Wed, May 19</td><td colspan="3" class="all">All teams: Science and cultural sites, Quito area</td><td>USFQ</td><td class="note">Third orientation day confirmed as program time (decided 27 Aug 2026)</td></tr>
-<tr class="phase"><td colspan="6">Amazon</td></tr>
-<tr><td class="date">Thu, May 20</td><td colspan="3" class="all">All teams: Travel Quito to Iyarina Field School, near Tena</td><td>BYU</td><td class="note"></td></tr>
-<tr><td class="date">Fri, May 21</td><td colspan="3" class="all">All teams: Orientation activities at Iyarina</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Sat, May 22</td><td colspan="3" class="all">All teams: Canoe travel Iyarina to Geyapare</td><td>Iyarina</td><td class="note"></td></tr>
-<tr class="sun"><td class="date">Sun, May 23</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Mon, May 24</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Tue, May 25</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Wed, May 26</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Thu, May 27</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Fri, May 28</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Sat, May 29</td><td colspan="3" class="all">All teams: Geyapare program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr class="sun"><td class="date">Sun, May 30</td><td colspan="3" class="all">All teams: Return by canoe, Geyapare to Iyarina</td><td>Iyarina</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Mon, May 31</td><td colspan="3" class="all">All teams: Iyarina program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Tue, Jun 1</td><td colspan="3" class="all">All teams: Iyarina program</td><td>Iyarina</td><td class="note"></td></tr>
-<tr class="phase"><td colspan="6">Team split</td></tr>
-<tr><td class="date">Wed, Jun 2</td><td>Depart with NatEx for Papallacta</td><td>Program continues at Iyarina</td><td>Depart with NatEx for Papallacta</td><td>NatEx / Iyarina</td><td class="note">Teams split. Ling stays at Iyarina through 14 June</td></tr>
-<tr><td class="date">Thu, Jun 3</td><td>High-elevation water systems, species collection</td><td>Iyarina program</td><td>High-elevation water systems, species collection</td><td>NatEx / Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Fri, Jun 4</td><td>Papallacta program</td><td>Iyarina program</td><td>Papallacta program</td><td>NatEx / Iyarina</td><td class="note">Papallacta confirmed through 4 June (decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Sat, Jun 5</td><td>Hydroelectric dam and water infrastructure</td><td>Iyarina program</td><td>Un Poco de Choco</td><td>NatEx / Iyarina</td><td class="note">Eng and Bio separate here</td></tr>
-<tr class="sun"><td class="date">Sun, Jun 6</td><td>Antisana region</td><td>Iyarina program</td><td>Un Poco de Choco</td><td>NatEx / Iyarina</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Mon, Jun 7</td><td>Antisana region</td><td>Iyarina program</td><td>NatEx drops Bio at USFQ Tandayapa; USFQ takes over</td><td>NatEx / USFQ / Iyarina</td><td class="note">USFQ runs housing, logistics and program for Bio from here</td></tr>
-<tr><td class="date">Tue, Jun 8</td><td>NatEx drops Eng at USFQ Tandayapa; USFQ takes over</td><td>Iyarina program</td><td>Tandayapa program</td><td>USFQ / Iyarina</td><td class="note">Eng hand-off at Tandayapa confirmed for the evening of 8 June (decided 27 Aug 2026)</td></tr>
-<tr class="phase"><td colspan="6">Cloud forest</td></tr>
-<tr><td class="date">Wed, Jun 9</td><td>Tandayapa program</td><td>Iyarina program</td><td>Tandayapa program</td><td>USFQ / Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Thu, Jun 10</td><td>Tandayapa program</td><td>Iyarina program</td><td>Tandayapa program</td><td>USFQ / Iyarina</td><td class="note"></td></tr>
-<tr><td class="date">Fri, Jun 11</td><td>Tandayapa program</td><td>Iyarina program</td><td>Tandayapa program</td><td>USFQ / Iyarina</td><td class="note">Otavalo departure confirmed for 12 June (decided 27 Aug 2026)</td></tr>
-<tr class="phase"><td colspan="6">Highlands</td></tr>
-<tr><td class="date">Sat, Jun 12</td><td>Travel to Otavalo; cultural program</td><td>Iyarina program</td><td>Travel to Otavalo; cultural program</td><td>USFQ / Iyarina</td><td class="note"></td></tr>
-<tr class="sun"><td class="date">Sun, Jun 13</td><td>Otavalo cultural program</td><td>Iyarina program</td><td>Otavalo cultural program</td><td>USFQ / Iyarina</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
-<tr class="phase"><td colspan="6">Regroup</td></tr>
-<tr><td class="date">Mon, Jun 14</td><td>Otavalo to Quito</td><td>Iyarina to Quito</td><td>Otavalo to Quito</td><td>USFQ / Iyarina</td><td class="note">All three teams back together in Quito</td></tr>
-<tr class="phase"><td colspan="6">Departure / Galapagos</td></tr>
-<tr><td class="date">Tue, Jun 15</td><td colspan="3" class="all">All teams: 14 students and 4 non-students fly home; the rest fly to San Cristobal</td><td>USFQ</td><td class="note">Galapagos group is mixed across all three teams: 16 students and 5 non-students; selection is opt-in, first-come with deposit at program registration (decided 27 Aug 2026)</td></tr>
-<tr class="phase"><td colspan="6">Galapagos</td></tr>
-<tr><td class="date">Wed, Jun 16</td><td colspan="3" class="all">All teams: USFQ Galapagos orientation and campus tour, San Cristobal</td><td>USFQ</td><td class="note">Dates to be proposed by USFQ</td></tr>
-<tr><td class="date">Thu, Jun 17</td><td colspan="3" class="all">All teams: Galapagos program - USFQ proposed itinerary</td><td>USFQ</td><td class="note">Dates to be proposed by USFQ</td></tr>
-<tr><td class="date">Fri, Jun 18</td><td colspan="3" class="all">All teams: Galapagos program - USFQ proposed itinerary</td><td>USFQ</td><td class="note">Dates to be proposed by USFQ</td></tr>
-<tr><td class="date">Sat, Jun 19</td><td colspan="3" class="all">All teams: Galapagos program - USFQ proposed itinerary</td><td>USFQ</td><td class="note">Dates to be proposed by USFQ</td></tr>
-<tr class="sun"><td class="date">Sun, Jun 20</td><td colspan="3" class="all">All teams: Galapagos program - USFQ proposed itinerary</td><td>USFQ</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
-<tr><td class="date">Mon, Jun 21</td><td colspan="3" class="all">All teams: Galapagos program - USFQ proposed itinerary</td><td>USFQ</td><td class="note">Dates to be proposed by USFQ</td></tr>
-<tr><td class="date">Tue, Jun 22</td><td colspan="3" class="all">All teams: Depart San Cristobal for the US - end of program</td><td>USFQ</td><td class="note">Return date to be proposed by USFQ</td></tr>
+<tr class="phase"><td colspan="5">Arrival</td></tr>
+<tr><td class="date">Fri, May 14</td><td colspan="3" class="act b-byu">All teams: Arrive Quito, evening</td><td class="note">Staggered arrivals across the evenings of 14 and 15 May (decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Sat, May 15</td><td colspan="3" class="act b-byu">All teams: Arrival buffer / rest</td><td class="note">Arrivals continue; buffer and rest for those already in Quito</td></tr>
+<tr class="sun"><td class="date">Sun, May 16</td><td colspan="3" class="act b-byu">All teams: Church and rest day</td><td class="note">BYU helps students attend church</td></tr>
+<tr class="phase"><td colspan="5">Quito orientation</td></tr>
+<tr><td class="date">Mon, May 17</td><td colspan="3" class="act b-usfq">All teams: USFQ Cumbaya campus orientation and tour</td><td class="note"></td></tr>
+<tr><td class="date">Tue, May 18</td><td colspan="3" class="act b-usfq">All teams: Historic city center - pre-Columbian, colonial, modern</td><td class="note"></td></tr>
+<tr><td class="date">Wed, May 19</td><td colspan="3" class="act b-usfq">All teams: Science and cultural sites, Quito area</td><td class="note">Third orientation day confirmed as program time (decided 27 Aug 2026)</td></tr>
+<tr class="phase"><td colspan="5">Amazon</td></tr>
+<tr><td class="date">Thu, May 20</td><td colspan="3" class="act b-byu">All teams: Travel Quito to Iyarina Field School, near Tena</td><td class="note"></td></tr>
+<tr><td class="date">Fri, May 21</td><td colspan="3" class="act b-iy">All teams: Orientation activities at Iyarina</td><td class="note"></td></tr>
+<tr><td class="date">Sat, May 22</td><td colspan="3" class="act b-iy">All teams: Canoe travel Iyarina to Geyapare</td><td class="note"></td></tr>
+<tr class="sun"><td class="date">Sun, May 23</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Mon, May 24</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr><td class="date">Tue, May 25</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr><td class="date">Wed, May 26</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr><td class="date">Thu, May 27</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr><td class="date">Fri, May 28</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr><td class="date">Sat, May 29</td><td colspan="3" class="act b-iy">All teams: Geyapare program</td><td class="note"></td></tr>
+<tr class="sun"><td class="date">Sun, May 30</td><td colspan="3" class="act b-iy">All teams: Return by canoe, Geyapare to Iyarina</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Mon, May 31</td><td colspan="3" class="act b-iy">All teams: Iyarina program</td><td class="note"></td></tr>
+<tr><td class="date">Tue, Jun 1</td><td colspan="3" class="act b-iy">All teams: Iyarina program</td><td class="note"></td></tr>
+<tr class="phase"><td colspan="5">Team split</td></tr>
+<tr><td class="date">Wed, Jun 2</td><td class="act b-nx">Depart with Nature Experience for Papallacta</td><td class="act b-iy">Program continues at Iyarina</td><td class="act b-nx">Depart with Nature Experience for Papallacta</td><td class="note">Teams split. Ling stays at Iyarina through 14 June</td></tr>
+<tr><td class="date">Thu, Jun 3</td><td class="act b-nx">High-elevation water systems, species collection</td><td class="act b-iy">Iyarina program</td><td class="act b-nx">High-elevation water systems, species collection</td><td class="note"></td></tr>
+<tr><td class="date">Fri, Jun 4</td><td class="act b-nx">Papallacta program</td><td class="act b-iy">Iyarina program</td><td class="act b-nx">Papallacta program</td><td class="note">Papallacta confirmed through 4 June (decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Sat, Jun 5</td><td class="act b-nx">Hydroelectric dam and water infrastructure</td><td class="act b-iy">Iyarina program</td><td class="act b-nx">Un Poco de Choco</td><td class="note">Eng and Bio separate here</td></tr>
+<tr class="sun"><td class="date">Sun, Jun 6</td><td class="act b-nx">Antisana region</td><td class="act b-iy">Iyarina program</td><td class="act b-nx">Un Poco de Choco</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Mon, Jun 7</td><td class="act b-nx">Antisana region</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Nature Experience drops Bio at USFQ Tandayapa; USFQ takes over</td><td class="note">USFQ runs housing, logistics and program for Bio from here</td></tr>
+<tr><td class="date">Tue, Jun 8</td><td class="act b-nx">Nature Experience drops Eng at USFQ Tandayapa; USFQ takes over</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Tandayapa program</td><td class="note">Eng hand-off at Tandayapa confirmed for the evening of 8 June (decided 27 Aug 2026)</td></tr>
+<tr class="phase"><td colspan="5">Cloud forest</td></tr>
+<tr><td class="date">Wed, Jun 9</td><td class="act b-usfq">Tandayapa program</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Tandayapa program</td><td class="note"></td></tr>
+<tr><td class="date">Thu, Jun 10</td><td class="act b-usfq">Tandayapa program</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Tandayapa program</td><td class="note"></td></tr>
+<tr><td class="date">Fri, Jun 11</td><td class="act b-usfq">Tandayapa program</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Tandayapa program</td><td class="note">Otavalo departure confirmed for 12 June (decided 27 Aug 2026)</td></tr>
+<tr class="phase"><td colspan="5">Highlands</td></tr>
+<tr><td class="date">Sat, Jun 12</td><td class="act b-usfq">Travel to Otavalo; cultural program</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Travel to Otavalo; cultural program</td><td class="note"></td></tr>
+<tr class="sun"><td class="date">Sun, Jun 13</td><td class="act b-usfq">Otavalo cultural program</td><td class="act b-iy">Iyarina program</td><td class="act b-usfq">Otavalo cultural program</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
+<tr class="phase"><td colspan="5">Regroup</td></tr>
+<tr><td class="date">Mon, Jun 14</td><td class="act b-usfq">Otavalo to Quito</td><td class="act b-iy">Iyarina to Quito</td><td class="act b-usfq">Otavalo to Quito</td><td class="note">All three teams back together in Quito</td></tr>
+<tr class="phase"><td colspan="5">Departure / Galapagos</td></tr>
+<tr><td class="date">Tue, Jun 15</td><td colspan="3" class="act b-usfq">All teams: 14 students and 4 non-students fly home; the rest fly to San Cristobal</td><td class="note">Galapagos group is mixed across all three teams: 16 students and 5 non-students; selection is opt-in, first-come with deposit at program registration (decided 27 Aug 2026)</td></tr>
+<tr class="phase"><td colspan="5">Galapagos</td></tr>
+<tr><td class="date">Wed, Jun 16</td><td colspan="3" class="act b-usfq">All teams: USFQ Galapagos orientation and campus tour, San Cristobal</td><td class="note">Dates to be proposed by USFQ</td></tr>
+<tr><td class="date">Thu, Jun 17</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Dates to be proposed by USFQ</td></tr>
+<tr><td class="date">Fri, Jun 18</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Dates to be proposed by USFQ</td></tr>
+<tr><td class="date">Sat, Jun 19</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Dates to be proposed by USFQ</td></tr>
+<tr class="sun"><td class="date">Sun, Jun 20</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Sunday - worship morning, light afternoon activities (policy decided 27 Aug 2026)</td></tr>
+<tr><td class="date">Mon, Jun 21</td><td colspan="3" class="act b-usfq">All teams: Galapagos program - USFQ proposed itinerary</td><td class="note">Dates to be proposed by USFQ</td></tr>
+<tr><td class="date">Tue, Jun 22</td><td colspan="3" class="act b-usfq">All teams: Depart San Cristobal for the US - end of program</td><td class="note">Return date to be proposed by USFQ</td></tr>
 </tbody></table></div>
 
 <h2 id="partners">Partners and scope</h2>
 <p>Three requests for proposal were drafted on August 27, 2026, one per partner. Each asks the partner
 to propose program content against the academic aims (not just quote a price), to price in whatever
 structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
-<h3>USFQ (Universidad San Francisco de Quito)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Quito orientation</td><td>17-19 May</td><td>All teams</td><td>39</td><td>Program activities and local transport: Cumbaya campus, historic city center, science and cultural sites</td></tr><tr><td class="topic">Tandayapa Field Station</td><td>7-12 Jun</td><td>Eng + Bio</td><td>28</td><td>Housing, meals, logistics and program at Tandayapa from the NatEx hand-off</td></tr><tr><td class="topic">Otavalo</td><td>12-14 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport, housing, meals and cultural program, then return to Quito on 14 Jun</td></tr><tr><td class="topic">Quito overnight</td><td>14 Jun</td><td>All teams</td><td>39</td><td>Housing for the night of 14 June</td></tr><tr><td class="topic">Galapagos</td><td>15-22 Jun</td><td>Opt-in group</td><td>21</td><td>Flights Quito to San Cristobal, housing, meals, logistics and full program, then departure</td></tr></tbody></table></div>
+<h3>USFQ (Universidad San Francisco de Quito)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Quito orientation</td><td>17-19 May</td><td>All teams</td><td>39</td><td>Program activities and local transport: Cumbaya campus, historic city center, science and cultural sites</td></tr><tr><td class="topic">Tandayapa Field Station</td><td>7-12 Jun</td><td>Eng + Bio</td><td>28</td><td>Housing, meals, logistics and program at Tandayapa from the Nature Experience hand-off</td></tr><tr><td class="topic">Otavalo</td><td>12-14 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport, housing, meals and cultural program, then return to Quito on 14 Jun</td></tr><tr><td class="topic">Quito overnight</td><td>14 Jun</td><td>All teams</td><td>39</td><td>Housing for the night of 14 June</td></tr><tr><td class="topic">Galapagos</td><td>15-22 Jun</td><td>Opt-in group</td><td>21</td><td>Flights Quito to San Cristobal, housing, meals, logistics and full program, then departure</td></tr></tbody></table></div>
 <h3>Iyarina Field School</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Iyarina and Geyapare</td><td>20 May - 2 Jun</td><td>All teams</td><td>39</td><td>Housing, meals, logistics and program at Iyarina; canoe travel to and from Geyapare; Geyapare program 22-30 May</td></tr><tr><td class="topic">Iyarina, second stay</td><td>2-14 Jun</td><td>Ling</td><td>11</td><td>Housing, meals, logistics and program for the Linguistics team</td></tr><tr><td class="topic">Iyarina to Quito</td><td>14 Jun</td><td>Ling</td><td>11</td><td>Ground transport to Quito</td></tr></tbody></table></div>
-<h3>NatEx (Nature Expeditions)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Papallacta</td><td>2-4 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport from Iyarina, housing, meals and program: high-elevation water systems and species collection</td></tr><tr><td class="topic">Un Poco de Choco to Tandayapa</td><td>5-7 Jun</td><td>Bio</td><td>16</td><td>Transport, housing, meals and program, ending with hand-off to USFQ at Tandayapa on 7 Jun</td></tr><tr><td class="topic">Antisana and water infrastructure</td><td>5-8 Jun</td><td>Eng</td><td>12</td><td>Transport, housing, meals and program: hydroelectric dam, other water infrastructure and the Antisana region, ending with hand-off to USFQ at Tandayapa</td></tr></tbody></table></div>
+<h3>Nature Experience (Nature Experience Cia. Ltda.)</h3><p class="caption">RFP drafted August 27, 2026 (not yet sent).</p><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">Papallacta</td><td>2-4 Jun</td><td>Eng + Bio</td><td>28</td><td>Transport from Iyarina, housing, meals and program: high-elevation water systems and species collection</td></tr><tr><td class="topic">Un Poco de Choco to Tandayapa</td><td>5-7 Jun</td><td>Bio</td><td>16</td><td>Transport, housing, meals and program, ending with hand-off to USFQ at Tandayapa on 7 Jun</td></tr><tr><td class="topic">Antisana and water infrastructure</td><td>5-8 Jun</td><td>Eng</td><td>12</td><td>Transport, housing, meals and program: hydroelectric dam, other water infrastructure and the Antisana region, ending with hand-off to USFQ at Tandayapa</td></tr></tbody></table></div>
 <h3>What BYU keeps</h3><div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th><th>Group</th><th>People</th><th>Services requested</th></tr></thead><tbody><tr><td class="topic">International airfare</td><td>14 May and return</td><td>All teams</td><td>39</td><td>Round-trip airfare to and from Quito</td></tr><tr><td class="topic">Quito arrival</td><td>14-19 May</td><td>All teams</td><td>39</td><td>Housing in Quito, church attendance on 16 May</td></tr><tr><td class="topic">Quito to Iyarina</td><td>20 May</td><td>All teams</td><td>39</td><td>Ground transport to Iyarina Field School</td></tr></tbody></table></div>
 
 <h2 id="decisions">Decisions and open items</h2>
