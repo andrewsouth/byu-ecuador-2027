@@ -339,7 +339,7 @@ ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px
 .chip.byu { background:var(--byu-bg); color:var(--byu-tx); border-left:3px solid var(--byu); }
 .chip.pend { outline:2px dashed var(--line-strong); outline-offset:-2px; }
 .legend { display:flex; flex-wrap:wrap; gap:10px 14px; margin:12px 0 6px; font-size:12.5px; color:var(--muted); align-items:center; }
-.legend .chip { margin:0; }
+.legend .chip { margin:0; display:inline-block; width:176px; text-align:center; box-sizing:border-box; }
 .sw { display:inline-block; width:26px; height:8px; border-radius:2px; vertical-align:middle; margin-right:6px; }
 .photos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:18px; }
 .photos figure { margin:0; }
