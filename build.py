@@ -417,7 +417,6 @@ in Quito on June 14. An opt-in group of 21 continues to the Gal&aacute;pagos bef
 <div class="stat"><div class="n">38</div><div class="l">Days</div></div>
 <div class="stat"><div class="n">10</div><div class="l">Sites</div></div>
 <div class="stat"><div class="n">4</div><div class="l">Partners</div></div>
-<div class="stat"><div class="n">21</div><div class="l">To the Gal&aacute;pagos</div></div>
 </div>
 </header>
 
