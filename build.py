@@ -206,8 +206,8 @@ CAL = {
     (6, 15): [("usfq", "21 to Galápagos", 1), ("byu", "18 fly home", 0)],
     (6, 16): [("usfq", "Galápagos", 1)], (6, 17): [("usfq", "Galápagos", 1)],
     (6, 18): [("usfq", "Galápagos", 1)], (6, 19): [("usfq", "Galápagos", 1)],
-    (6, 20): [("usfq", "Galápagos", 1)], (6, 21): [("usfq", "Galápagos", 1)],
-    (6, 22): [("usfq", "Galápagos, fly home", 1)],
+    (6, 20): [("usfq", "Galápagos", 1)],
+    (6, 21): [("usfq", "Galápagos, fly home", 1)],
 }
 
 
@@ -405,9 +405,9 @@ def shell(title, active, body):
 
 index_body = f"""
 <header class="hero" id="overview">
-<p class="eyebrow">May 14 to June 22, 2027 &middot; Quito &middot; Amazon &middot; Andes &middot; Gal&aacute;pagos</p>
+<p class="eyebrow">May 14 to June 21, 2027 &middot; Quito &middot; Amazon &middot; Andes &middot; Gal&aacute;pagos</p>
 <h1>Ecuador Sustainable Development &amp; Biodiversity</h1>
-<p class="lede"><strong>Thirty-nine people, forty days, every biome Ecuador has.</strong>
+<p class="lede"><strong>Thirty-nine people, thirty-nine days, every biome Ecuador has.</strong>
 This BYU interdisciplinary study abroad sends three teams (Engineering, Linguistics, and Biology)
 through Ecuador together, splits them into separate tracks for twelve days, and regathers everyone
 in Quito on June 14. An opt-in group of 21 continues to the Gal&aacute;pagos before flying home.</p>
@@ -415,7 +415,7 @@ in Quito on June 14. An opt-in group of 21 continues to the Gal&aacute;pagos bef
 <div class="stats">
 <div class="stat"><div class="n">39</div><div class="l">Travelers</div></div>
 <div class="stat"><div class="n">3</div><div class="l">Teams</div></div>
-<div class="stat"><div class="n">40</div><div class="l">Days</div></div>
+<div class="stat"><div class="n">39</div><div class="l">Days</div></div>
 <div class="stat"><div class="n">10</div><div class="l">Sites</div></div>
 <div class="stat"><div class="n">4</div><div class="l">Partners</div></div>
 <div class="stat"><div class="n">21</div><div class="l">To the Gal&aacute;pagos</div></div>
@@ -534,7 +534,8 @@ of Quito.</p>
 (Global Environmental Studies).</p>
 <p class="caption">The ISP flyer lists approximate dates of May 19 to June 16, with the
 Gal&aacute;pagos return about June 23; this site shows the working operational plan
-(May 14 to June 22), which the co-directors are reconciling with the published listing.</p>
+(May 14 to June 21, with the Gal&aacute;pagos group home Monday, June 21), which the
+co-directors are reconciling with the published listing.</p>
 {FOOT}
 </section>
 
@@ -543,7 +544,7 @@ Gal&aacute;pagos return about June 23; this site shows the working operational p
 
 itinerary_body = f"""
 <header class="hero small">
-<p class="eyebrow">Day by day &middot; May 14 to June 22, 2027</p>
+<p class="eyebrow">Day by day &middot; May 14 to June 21, 2027</p>
 <h1>One row per day, straight from the master schedule</h1>
 <p class="lede">The colored band under each activity shows the partner responsible for that team
 that day. Sundays keep mornings free for a BYU-led worship service, with light cultural or
