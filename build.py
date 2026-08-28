@@ -371,7 +371,7 @@ Generated from the working master schedule; this page is informational and not a
 
 
 def shell(title, active, body):
-    links = [("Day by day", "itinerary.html"), ("Program map", "map.html")]
+    links = [("Program map", "map.html")]
     nav = " ".join(
         f'<a class="nl{" on" if name == active else ""}" href="{href}">{name}</a>'
         for name, href in links)
@@ -476,8 +476,7 @@ to propose program content against them rather than just quote a price.</p>
 <h2>Six weeks at a glance</h2>
 <p class="sub">Each day is colored by the partner responsible. E, B, and L mark the Engineering,
 Biology, and Linguistics teams when they are apart. Dashed outlines are Gal&aacute;pagos dates
-still to be proposed by USFQ. The full schedule, one row per day, is on the
-<a href="itinerary.html">day-by-day page</a>.</p>
+still to be proposed by USFQ.</p>
 <div class="legend">
 <span class="chip usfq">USFQ</span>
 <span class="chip iy">Iyarina Field School</span>
