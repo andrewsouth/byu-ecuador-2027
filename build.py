@@ -6,6 +6,7 @@ Ecuador Study Abroad folder) and writes a single self-contained page styled to
 the AJS Style Guide. Re-run after editing the workbook, then commit and push.
 """
 import html
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -126,6 +127,26 @@ for r in range(5, ps.max_row + 1):
     scope.setdefault(partner, []).append(
         [ps.cell(row=r, column=c).value for c in range(2, 7)])
 
+
+MONTHS = {"May": 5, "Jun": 6}
+
+def leg_days(dates):
+    """Inclusive day count from Partner Scope date strings like '17-19 May',
+    '20 May - 2 Jun', '14 Jun'. Returns '' when it isn't a simple range."""
+    s = str(dates)
+    pairs = re.findall(r"(\d{1,2})(?:-(\d{1,2}))?\s*(May|Jun)", s)
+    if not pairs or "and return" in s:
+        return ""
+    from datetime import date as _d
+    a, b, m = pairs[0]
+    start = _d(2027, MONTHS[m], int(a))
+    if len(pairs) > 1:
+        a2, b2, m2 = pairs[-1]
+        end = _d(2027, MONTHS[m2], int(b2 or a2))
+    else:
+        end = _d(2027, MONTHS[m], int(b or a))
+    return str((end - start).days + 1)
+
 PARTNER_TITLES = {
     "USFQ": ("USFQ (Universidad San Francisco de Quito)", "#ED1C24"),
     "Iyarina": ("Iyarina Field School", "#F06D0A"),
@@ -137,6 +158,7 @@ for p in ("USFQ", "Iyarina", "NatEx", "BYU"):
     title, color = PARTNER_TITLES[p]
     rows = "".join(
         f'<tr><td class="topic">{esc(l)}</td><td class="when">{esc(dt)}</td>'
+        f'<td class="num">{leg_days(dt)}</td>'
         f'<td class="when">{esc(g)}</td><td class="num">{esc(hc)}</td>'
         f'<td>{esc(sv)}</td></tr>'
         for l, dt, g, hc, sv in scope.get(p, []))
@@ -145,7 +167,7 @@ for p in ("USFQ", "Iyarina", "NatEx", "BYU"):
     scope_html.append(
         f'<h3><span class="key" style="background:{color}"></span>{esc(title)}</h3>{note}'
         f'<div class="tw"><table><thead><tr><th>Leg</th><th>Dates</th>'
-        f'<th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead>'
+        f'<th class="num">Days</th><th>Group</th><th class="num">People</th><th>Services requested</th></tr></thead>'
         f'<tbody>{rows}</tbody></table></div>')
 partners_html = "\n".join(scope_html)
 
@@ -198,7 +220,7 @@ def month_grid(name, mn, first_dow, ndays):
         chips = CAL.get((mn, d), [])
         off = "" if chips else " off"
         body = "".join(
-            f'<div class="chip {c}{" pend" if q else ""}">{html.escape(t)}</div>'
+            f'<div class="chip {c}{" pend" if q else ""}" title="{html.escape(t)}">{html.escape(t)}</div>'
             for c, t, q in chips)
         cells.append(f'<div class="dc{off}"><div class="dn">{d}</div>{body}</div>')
     cells.append("</div>")
@@ -302,7 +324,7 @@ ol.fancy li { counter-increment:item; position:relative; padding-left:46px; marg
 ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px;
                       font-family:Fraunces, Georgia, serif; font-weight:600; font-size:23px;
                       color:var(--accent); font-variant-numeric:tabular-nums; }
-.cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin:10px 0 30px; min-width:680px; }
+.cal { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px; margin:10px 0 30px; min-width:680px; }
 .dh { font:500 10.5px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.08em;
       text-transform:uppercase; color:var(--muted); text-align:center; padding:2px 0; }
 .cal .dh:first-child { color:var(--accent); font-weight:700; }

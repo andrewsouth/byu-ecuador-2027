@@ -103,7 +103,7 @@ ol.fancy li { counter-increment:item; position:relative; padding-left:46px; marg
 ol.fancy li::before { content:counter(item); position:absolute; left:0; top:-4px;
                       font-family:Fraunces, Georgia, serif; font-weight:600; font-size:23px;
                       color:var(--accent); font-variant-numeric:tabular-nums; }
-.cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin:10px 0 30px; min-width:680px; }
+.cal { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:5px; margin:10px 0 30px; min-width:680px; }
 .dh { font:500 10.5px/1.6 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:0.08em;
       text-transform:uppercase; color:var(--muted); text-align:center; padding:2px 0; }
 .cal .dh:first-child { color:var(--accent); font-weight:700; }
