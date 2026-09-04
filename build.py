@@ -38,15 +38,19 @@ def partner_for(d, team):
     """Which partner runs this team's day (drives the color bands)."""
     m, day = d.month, d.day
     if m == 5:
-        if day <= 16 or day == 20:
+        if day == 17:
+            return "usfq"  # campus day
+        if day <= 20:
             return "byu"
-        if day <= 19:
-            return "usfq"
         return "iy"
     if team == "ling":
         return "iy" if day <= 14 else "usfq"
     if day == 1:
         return "iy"
+    if day >= 15:
+        return "usfq"  # Galapagos
+    if day >= 12:
+        return "byu"  # Otavalo and the Quito overnight, BYU-run
     if team == "eng":
         return "nx" if day <= 8 else "usfq"
     return "nx" if day <= 6 else "usfq"  # bio
@@ -151,7 +155,7 @@ PARTNER_TITLES = {
     "USFQ": ("USFQ (Universidad San Francisco de Quito)", "#ED1C24"),
     "Iyarina": ("Iyarina Field School", "#F06D0A"),
     "NatEx": ("Nature Experience (Nature Experience Cia. Ltda.)", "#5B9C48"),
-    "BYU": ("What BYU keeps", "#002E5D"),
+    "BYU": ("What BYU runs directly", "#002E5D"),
 }
 scope_html = []
 for p in ("USFQ", "Iyarina", "NatEx", "BYU"):
@@ -176,9 +180,9 @@ partners_html = "\n".join(scope_html)
 CAL = {
     (5, 15): [("byu", "Arrive Quito, evening", 0)],
     (5, 16): [("byu", "Church, Quito", 0)],
-    (5, 17): [("usfq", "Quito orientation", 0)],
-    (5, 18): [("usfq", "Quito orientation", 0)],
-    (5, 19): [("usfq", "Quito orientation", 0)],
+    (5, 17): [("usfq", "USFQ campus day", 0)],
+    (5, 18): [("byu", "Quito program", 0)],
+    (5, 19): [("byu", "Quito program", 0)],
     (5, 20): [("byu", "Travel to Iyarina", 0)],
     (5, 21): [("iy", "Iyarina orientation", 0)],
     (5, 22): [("iy", "Canoe to Geyapare", 0)],
@@ -199,9 +203,9 @@ CAL = {
     (6, 9): [("usfq", "E+B Tandayapa", 0), ("iy", "L Iyarina", 0)],
     (6, 10): [("usfq", "E+B Tandayapa", 0), ("iy", "L Iyarina", 0)],
     (6, 11): [("usfq", "E+B Tandayapa", 0), ("iy", "L Iyarina", 0)],
-    (6, 12): [("usfq", "E+B to Otavalo", 0), ("iy", "L Iyarina", 0)],
-    (6, 13): [("usfq", "E+B Otavalo", 0), ("iy", "L Iyarina", 0)],
-    (6, 14): [("usfq", "All to Quito", 0), ("iy", "L to Quito", 0)],
+    (6, 12): [("byu", "E+B to Otavalo", 0), ("iy", "L Iyarina", 0)],
+    (6, 13): [("byu", "E+B Otavalo", 0), ("iy", "L Iyarina", 0)],
+    (6, 14): [("byu", "All to Quito", 0), ("iy", "L to Quito", 0)],
     (6, 15): [("usfq", "21 to Galápagos", 1), ("byu", "18 fly home", 0)],
     (6, 16): [("usfq", "Galápagos", 1)], (6, 17): [("usfq", "Galápagos", 1)],
     (6, 18): [("usfq", "Galápagos", 1)], (6, 19): [("usfq", "Galápagos", 1)],
@@ -491,9 +495,11 @@ still to be proposed by USFQ.</p>
 <section id="partners">
 <p class="eyebrow">Partners</p>
 <h2>Who runs what</h2>
-<p class="sub">Three requests for proposal were drafted on August 27, 2026, one per partner.
-Each asks the partner to propose program content against the academic aims, to price in whatever
-structure suits them, and to itemize what the price excludes so an all-in student cost can be built.</p>
+<p class="sub">Three requests for proposal were drafted on August 27, 2026, one per partner, and
+re-scoped on September 4: USFQ covers the campus day, the Tandayapa station, and the Gal&aacute;pagos,
+while BYU runs the other Quito days, Otavalo, and the June 14 overnight directly. Each RFP asks the
+partner to propose program content against the academic aims, to price in whatever structure suits
+them, and to itemize what the price excludes so an all-in student cost can be built.</p>
 {partners_html}
 </section>
 
