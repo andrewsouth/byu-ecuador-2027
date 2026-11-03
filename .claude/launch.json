@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ecuador-site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8127"], "port": 8127 }
+  ]
+}
