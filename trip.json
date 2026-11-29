@@ -1,0 +1,41 @@
+{
+  "slug": "ecuador-2027",
+  "title": "Ecuador Study Abroad 2027",
+  "summary": "BYU interdisciplinary study abroad in sustainable development and biodiversity, from Quito and the Antisana paramo to the Amazon.",
+  "status": "planning",
+  "type": "study abroad",
+  "themes": [
+    "sustainable development",
+    "biodiversity",
+    "water",
+    "Amazon",
+    "volcanoes"
+  ],
+  "start": "2027-05-14",
+  "end": "2027-06-22",
+  "group": "BYU students and faculty",
+  "stops": [
+    {
+      "name": "Quito",
+      "country": "Ecuador",
+      "lat": -0.1807,
+      "lng": -78.4678
+    },
+    {
+      "name": "Antisana",
+      "country": "Ecuador",
+      "lat": -0.4813,
+      "lng": -78.1414
+    },
+    {
+      "name": "Ecuadorian Amazon",
+      "country": "Ecuador",
+      "lat": -1.05,
+      "lng": -76.6
+    }
+  ],
+  "cover": "images/antisana-volcano.jpg",
+  "cover_caption": "Antisana volcano",
+  "site": "https://andrewsouth.github.io/byu-ecuador-2027/",
+  "visibility": "public"
+}
